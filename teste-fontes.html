@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corredor Fiscal · Teste Real de Fontes (Google Fonts)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&family=Playfair+Display:ital,wght@0,400..700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF7EE;
+      --surface: #F2ECE0;
+      --ink: #1F1D1A;
+      --muted: #544F47;
+      --rule: #1F1D1A;
+      --rule-soft: #D6CEBC;
+      --navy: #1E3A5F;
+      --navy-soft: #DFE6F0;
+      --display-font: "Instrument Serif", Georgia, serif;
+      --body-font: "Newsreader", Georgia, serif;
+      --mono-font: "IBM Plex Mono", ui-monospace, monospace;
+      --ui-font: "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, #FFFDF6 0%, #FBF7EE 65%, #F4EEE0 100%);
+      color: var(--ink);
+      font-family: var(--body-font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--mono-font); font-variant-numeric: tabular-nums; }
+    .ui { font-family: var(--ui-font); }
+    .display { font-family: var(--display-font); font-weight: 400; }
+    .body-ed { font-family: var(--body-font); }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #1F1D1A;
+      color: #FBF7EE;
+      border-bottom: 2px solid var(--navy);
+      padding: 12px 20px;
+    }
+    .toolbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .group-label {
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #C9C2B5;
+      margin-right: 4px;
+    }
+    .btn {
+      font-family: var(--mono-font);
+      font-size: 12px;
+      background: transparent;
+      color: #FBF7EE;
+      border: 1px solid #57534E;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #FBF7EE; }
+    .btn.active {
+      background: var(--navy);
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    /* Stage */
+    .stage-wrap {
+      padding: 28px 16px 48px;
+    }
+    .paper {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+    }
+    .paper.mobile {
+      max-width: 390px;
+      box-shadow: 0 0 0 10px #1F1D1A, 0 0 0 12px #57534E;
+    }
+
+    /* Clocks */
+    .clocks {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 24px;
+      border-bottom: 1px solid var(--rule-soft);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .paper.mobile .clocks { padding: 7px 14px; }
+    .clocks-left {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .clocks strong { color: var(--ink); font-weight: 600; }
+    .paper.mobile .hide-mob { display: none; }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .paper.mobile .masthead {
+      flex-direction: column;
+      text-align: center;
+      padding: 16px 14px;
+      gap: 6px;
+    }
+    .masthead-side {
+      width: 170px;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .masthead-side.right { display: flex; justify-content: flex-end; }
+    .paper.mobile .masthead-side { width: auto; }
+    .paper.mobile .masthead-side.right { display: none; }
+    .wordmark {
+      font-family: var(--display-font);
+      font-size: 46px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0;
+      font-weight: 400;
+    }
+    .paper.mobile .wordmark { font-size: 32px; }
+
+    .cta-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .paper.mobile .nav { justify-content: flex-start; padding: 9px 14px; gap: 16px; }
+    .nav span.active { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Broadsheet grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 3fr 6fr 3fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .paper.mobile .grid {
+      grid-template-columns: 1fr;
+    }
+    .col-left { padding: 22px; border-right: 1px solid var(--rule); }
+    .col-center { padding: 26px 28px; border-right: 1px solid var(--rule); }
+    .col-right { padding: 22px; }
+    .paper.mobile .col-left { order: 2; padding: 16px; border-right: none; border-top: 1px solid var(--rule); }
+    .paper.mobile .col-center { order: 1; padding: 18px 16px; border-right: none; }
+    .paper.mobile .col-right { order: 3; padding: 16px; border-top: 1px solid var(--rule); }
+
+    .sec-head {
+      border-bottom: 2px solid var(--rule);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .sec-title {
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+    .story-sm {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .story-sm:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .meta {
+      font-family: var(--mono-font);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .story-sm h3 {
+      font-family: var(--display-font);
+      font-size: 23px;
+      line-height: 1.16;
+      font-weight: 400;
+      margin: 0 0 6px;
+    }
+    .story-sm p {
+      font-family: var(--body-font);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      margin-right: 8px;
+    }
+    .hero-h1 {
+      font-family: var(--display-font);
+      font-size: 46px;
+      line-height: 1.06;
+      font-weight: 400;
+      margin: 14px 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .paper.mobile .hero-h1 { font-size: 34px; }
+    .hero-dek {
+      font-family: var(--body-font);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .article-sample {
+      border-top: 1px solid var(--rule-soft);
+      padding-top: 18px;
+      margin-top: 18px;
+      font-family: var(--body-font);
+      font-size: 17px;
+      line-height: 1.68;
+      color: var(--ink);
+    }
+    .article-sample p { margin: 0 0 14px; }
+    .semaform-tag {
+      display: inline-block;
+      font-family: var(--mono-font);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--navy-soft);
+      color: #142945;
+      border: 1px solid var(--navy);
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Comparison Stack */
+    .compare {
+      max-width: 1120px;
+      margin: 34px auto 0;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .compare-head {
+      padding: 16px 24px;
+      border-bottom: 2px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .compare-head h2 {
+      font-family: var(--body-font);
+      font-size: 20px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--rule-soft);
+      align-items: center;
+    }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row.selected { background: var(--surface); }
+    @media (max-width: 720px) {
+      .compare-row { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .compare-sample-title {
+      font-size: 36px;
+      line-height: 1.08;
+      margin: 0 0 6px;
+      font-weight: 400;
+    }
+    .compare-sample-wordmark {
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Font Control Bar -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="group" id="display-btns">
+        <span class="group-label">Títulos:</span>
+        <button class="btn active" data-display="Instrument Serif">Instrument Serif</button>
+        <button class="btn" data-display="Newsreader">Newsreader</button>
+        <button class="btn" data-display="Playfair Display">Playfair Display</button>
+        <button class="btn" data-display="DM Serif Display">DM Serif Display</button>
+      </div>
+
+      <div class="group" id="body-btns">
+        <span class="group-label">Texto:</span>
+        <button class="btn active" data-body="Newsreader">Newsreader</button>
+        <button class="btn" data-body="Source Serif 4">Source Serif 4</button>
+      </div>
+
+      <div class="group" id="view-btns">
+        <span class="group-label">Tela:</span>
+        <button class="btn active" data-view="desktop">Desktop</button>
+        <button class="btn" data-view="mobile">Mobile 390px</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <!-- Live Broadsheet Preview -->
+    <div class="paper" id="paper">
+      <div class="clocks">
+        <div class="clocks-left">
+          <span><strong>BSB</strong> 17:25</span>
+          <span><strong>NYC</strong> 15:25</span>
+          <span class="hide-mob"><strong>LON</strong> 20:25</span>
+          <span class="hide-mob"><strong>PEQ</strong> 04:25</span>
+        </div>
+        <span>DOM · 20 DEZ 2026</span>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-side">Mercado · Tecnologia<br />Política Econômica</div>
+        <h1 class="wordmark">Corredor Fiscal</h1>
+        <div class="masthead-side right">
+          <button class="cta-navy">Newsletter</button>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <span class="active">Capa</span>
+        <span>Radar</span>
+        <span>Mercado</span>
+        <span>Tecnologia</span>
+        <span>Análises</span>
+        <span>Guias</span>
+        <span>Ferramentas</span>
+      </nav>
+
+      <div class="grid">
+        <!-- Left Radar -->
+        <aside class="col-left">
+          <div class="sec-head">
+            <span class="sec-title">No Radar</span>
+            <span class="mono" style="font-size:11px; color:var(--muted);">Hoje</span>
+          </div>
+
+          <article class="story-sm">
+            <span class="meta">14:20 · BANCO CENTRAL</span>
+            <h3>A nova regra do Pix automático mexe no crédito de PMEs e empurra risco pro varejo</h3>
+            <p>O custo de inadimplência muda de mão sem alarde no comunicado oficial.</p>
+          </article>
+
+          <article class="story-sm">
+            <span class="meta">11:05 · TRIBUTAÇÃO</span>
+            <h3>A conta de caixa que quase ninguém fechou na transição de impostos de serviço</h3>
+            <p>Prestadores PJs e agências enfrentam janela curta de ajuste de preço.</p>
+          </article>
+
+          <article class="story-sm">
+            <span class="meta">09:12 · INFRAESTRUTURA</span>
+            <h3>Data centers no Nordeste travam em fila de energia e prazo de transmissão</h3>
+          </article>
+        </aside>
+
+        <!-- Center Feature -->
+        <main class="col-center">
+          <div>
+            <span class="badge">Capa · Análise</span>
+            <span class="mono" style="font-size:11px; color:var(--muted);">TECNOLOGIA &amp; NEGÓCIOS · 11 MIN</span>
+          </div>
+
+          <h2 class="hero-h1">Quanto custa operar inteligência artificial em escala e quem paga essa conta</h2>
+
+          <p class="hero-dek">
+            Gastos com chips, nuvem e energia pressionam o caixa de grandes empresas de software. Os balanços mostram a distância real no meio do discurso de produto e da margem líquida.
+          </p>
+
+          <div class="mono" style="font-size:11px; color:var(--muted); border-top:1px solid var(--rule-soft); padding-top:10px; display:flex; justify-content:space-between; gap:8px;">
+            <span>Por Redação Corredor Fiscal</span>
+            <span id="active-fonts-readout">Instrument Serif + Newsreader</span>
+          </div>
+
+          <div class="article-sample">
+            <span class="semaform-tag">O fato</span>
+            <p>
+              Durante uma década, o mercado premiou software pela margem bruta alta: depois de escrito o código, vender mais uma licença custava centavos. Modelos pesados de inteligência artificial quebram essa lógica. Toda pergunta do usuário consome processamento real e eletricidade real.
+            </p>
+            <p>
+              O efeito prático já desce na cadeia: pequenas empresas brasileiras que empacotam assinaturas em dólar sentem pressão direta no preço final, e clientes corporativos começam a cortar ferramentas redundantes do orçamento de 2027.
+            </p>
+          </div>
+        </main>
+
+        <!-- Right Bastidores -->
+        <aside class="col-right">
+          <div class="sec-head">
+            <span class="sec-title" style="color:var(--ink);">Bastidores</span>
+          </div>
+
+          <article class="story-sm">
+            <span class="meta" style="color:var(--navy);">MERCADO</span>
+            <h3>Como a curva longa de juros derruba a avaliação de empresas sem lucro</h3>
+            <p>Matemática simples de fluxo descontado explica metade das demissões do setor.</p>
+          </article>
+
+          <article class="story-sm">
+            <span class="meta" style="color:var(--navy);">CRÔNICA</span>
+            <h3>Por que uma gigante varejista perdeu fôlego ao virar banco antes da hora</h3>
+          </article>
+
+          <div style="border:1px solid var(--rule); background:var(--surface); padding:14px; margin-top:14px;">
+            <span class="sec-title" style="display:block; margin-bottom:6px;">Resumo semanal</span>
+            <p style="font-size:13px; line-height:1.45; margin:0 0 10px;">
+              As melhores análises da semana e uma ferramenta nova direto no e-mail. Zero ruído.
+            </p>
+            <button class="cta-navy" style="width:100%;">Receber edição</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Side-by-side Headline Comparison Stack -->
+    <section class="compare">
+      <div class="compare-head">
+        <h2>Comparativo direto das 4 serifadas gratuitas (clique pra aplicar no jornal acima)</h2>
+        <span class="mono" style="font-size:11px; color:var(--muted);">Alternativas abertas à Feature Flat (Semafor)</span>
+      </div>
+
+      <div id="compare-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const DISPLAY_OPTIONS = [
+      {
+        name: 'Instrument Serif',
+        note: 'Mais estreita e editorial. Lembra bem a pegada condensada da Feature Flat do Semafor.',
+        css: "'Instrument Serif', Georgia, serif"
+      },
+      {
+        name: 'Newsreader',
+        note: 'Clássica e equilibrada. Chega perto da combinação Semafor + Works in Progress.',
+        css: "'Newsreader', Georgia, serif"
+      },
+      {
+        name: 'Playfair Display',
+        note: 'Alto contraste e mais tradicional, com ar de revista impressa.',
+        css: "'Playfair Display', Georgia, serif"
+      },
+      {
+        name: 'DM Serif Display',
+        note: 'Mais pesada e assertiva, boa se quiser manchetes com impacto forte.',
+        css: "'DM Serif Display', Georgia, serif"
+      }
+    ];
+
+    const state = {
+      display: 'Instrument Serif',
+      body: 'Newsreader',
+      view: 'desktop'
+    };
+
+    function apply() {
+      const d = DISPLAY_OPTIONS.find(o => o.name === state.display);
+      document.documentElement.style.setProperty('--display-font', d.css);
+      document.documentElement.style.setProperty('--body-font', `"${state.body}", Georgia, serif`);
+
+      const paper = document.getElementById('paper');
+      paper.className = state.view === 'mobile' ? 'paper mobile' : 'paper';
+
+      document.getElementById('active-fonts-readout').textContent = `${state.display} + ${state.body}`;
+
+      document.querySelectorAll('#display-btns .btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.display === state.display);
+      });
+      document.querySelectorAll('#body-btns .btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.body === state.body);
+      });
+      document.querySelectorAll('#view-btns .btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.view === state.view);
+      });
+
+      const list = document.getElementById('compare-list');
+      list.innerHTML = DISPLAY_OPTIONS.map(o => `
+        <div class="compare-row ${o.name === state.display ? 'selected' : ''}" data-pick="${o.name}" style="cursor:pointer;">
+          <div>
+            <div class="mono" style="font-size:12px; font-weight:600; color:var(--navy);">${o.name}</div>
+            <p class="ui" style="font-size:12px; color:var(--muted); margin:6px 0 0; line-height:1.45;">${o.note}</p>
+          </div>
+          <div style="font-family:${o.css};">
+            <div class="compare-sample-wordmark">Corredor Fiscal</div>
+            <div class="compare-sample-title">Quanto custa operar inteligência artificial em escala e quem paga essa conta</div>
+            <span class="mono" style="font-size:11px; color:var(--muted);">14:20 · TECNOLOGIA &amp; NEGÓCIOS · 11 MIN</span>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-pick]').forEach(row => {
+        row.onclick = () => {
+          state.display = row.dataset.pick;
+          apply();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+    }
+
+    document.querySelectorAll('#display-btns .btn').forEach(b => {
+      b.onclick = () => { state.display = b.dataset.display; apply(); };
+    });
+    document.querySelectorAll('#body-btns .btn').forEach(b => {
+      b.onclick = () => { state.body = b.dataset.body; apply(); };
+    });
+    document.querySelectorAll('#view-btns .btn').forEach(b => {
+      b.onclick = () => { state.view = b.dataset.view; apply(); };
+    });
+
+    apply();
+  </script>
+</body>
+</html>

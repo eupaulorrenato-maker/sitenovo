@@ -1,0 +1,45 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://corredorfiscal.com.br/#organization",
+  "name": "Corredor Fiscal",
+  "url": "https://corredorfiscal.com.br",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://corredorfiscal.com.br/assets/marca/logo-corredor-fiscal.png",
+    "width": 600,
+    "height": 600
+  },
+  "description": "Publicação independente de mercado financeiro, tecnologia, política brasileira e política internacional orientada a impacto econômico real.",
+  "foundingDate": "2026-12-20",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://corredorfiscal.com.br/sobre/#paulo-renato",
+    "name": "Paulo Renato",
+    "url": "https://corredorfiscal.com.br/sobre",
+    "sameAs": [
+      "https://www.linkedin.com/in/paulo-renato-c-107b32161"
+    ]
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "editorial",
+    "email": "contato@corredorfiscal.com.br",
+    "availableLanguage": ["Portuguese"]
+  },
+  "areaServed": "BR",
+  "sameAs": [
+    "[SUBSTITUIR: URL oficial do Instagram]",
+    "[SUBSTITUIR: URL oficial do X]",
+    "[SUBSTITUIR: URL oficial do Facebook]",
+    "[SUBSTITUIR: URL oficial da página LinkedIn]"
+  ],
+  "knowsAbout": [
+    "Mercado financeiro",
+    "Macroeconomia",
+    "Política fiscal e tributária brasileira",
+    "Geopolítica econômica",
+    "Inteligência artificial e infraestrutura digital",
+    "Fintechs e regulação financeira"
+  ]
+}

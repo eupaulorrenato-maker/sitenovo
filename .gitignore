@@ -1,0 +1,17 @@
+# Sistema operacional
+Thumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+
+# Variaveis e segredos locais
+.env
+.env.*
+*.pem
+*.key
+
+# Editor e dependencias futuras
+.vscode/
+.idea/
+node_modules/
+*.log
