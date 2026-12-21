@@ -1,0 +1,22 @@
+{
+  "name": "Corredor Fiscal",
+  "short_name": "Corredor Fiscal",
+  "description": "Análises e notas sobre mercado financeiro, tecnologia e decisões econômicas.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF7EE",
+  "theme_color": "#FBF7EE",
+  "icons": [
+    {
+      "src": "assets/marca/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/marca/simbolo-corredor-fiscal.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

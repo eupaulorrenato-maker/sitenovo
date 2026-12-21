@@ -49,18 +49,23 @@ Documento-base da identidade visual aprovada do **Corredor Fiscal** (`corredorfi
 - **Metadados, menu, datas, selos, fontes e calculadoras:** `IBM Plex Mono` (`400`, `500`, `600`, números tabulares)
 - **Apoio pontual de interface:** `Inter` (`400`, `500`, `600`)
 
-## 4. Geometria e Regras de Layout
+## 4. Geometria, Folha de Estilo e Disciplina Anti-IA
+- **Folha centralizada:** `assets/css/editorial.css` concentra tokens, tipografia, acessibilidade (`:focus-visible`, `.skip-link`, alvos de toque de `44px` no celular), `text-wrap: balance` nos títulos, `font-variant-numeric: tabular-nums` em relógios/tabelas e regras `@media print`.
 - **Cantos retos (`border-radius: 0px`)** em botões, selos, caixas, campos e imagens.
-- **Zero sombra projetada (`box-shadow: none`)** no site. Separação feita só por fios de `1px` e contraste de superfície.
-- **Desktop:** grade de 3 colunas estilo jornal (`No Radar` à esquerda, `Capa` larga ao centro, `Bastidores` + `Acompanhe` com redes à direita).
+- **Zero sombra projetada (`box-shadow: none`)** e zero vinheta artificial de borda. Separação feita só por fios de `1px` e `2px` e contraste plano de superfície.
+- **Zero poluição típica de protótipo de IA:** sem setas `→` repetidas em botões e links, sem excesso de etiquetas em caixa (selos de card usam kicker tipográfico limpo; caixa cheia `.tag-navy` fica restrita à manchete principal e ao bloco `Nossa leitura`), sem rótulos `URL:` ou `Ilustrativo` expostos ao leitor.
+- **Desktop:** grade de 3 colunas estilo jornal (`No Radar` à esquerda, `Capa` larga ao centro, `Bastidores e economia` + `Canais oficiais` à direita).
 - **Mobile (`390px`):** coluna única, ordem priorizando `Capa` primeiro, seguida de `No Radar`, `Bastidores` e `Guias`, mantendo menu em faixa rolável horizontal no topo.
 
-## 5. Marca Oficial, Símbolo e Redes Sociais
-- **Wordmark:** `CORREDOR FISCAL` em `DM Serif Display`, caixa alta, espaçamento aberto (`letter-spacing: 0.08em`).
+## 5. Marca Oficial, Vetores SVG e Redes Sociais
+- **Wordmark:** `CORREDOR FISCAL` em `DM Serif Display`, caixa alta, espaçamento aberto (`letter-spacing: 0.06em`).
 - **Símbolo oficial (bússola + olho + `$`):** une direção de mercado, visão analítica e foco financeiro.
-  - **Versão principal detalhada** ([logo-principal-bussola-detalhada.jpg](assets/marca/logo-principal-bussola-detalhada.jpg)): traço fino com marcações de bússola e ponteiro norte em verde-esmeralda (uso em capas, selos grandes, aberturas de relatório e rodapé).
-  - **Versão reduzida / ícones** ([logo-aplicacoes-reduzidas.jpg](assets/marca/logo-aplicacoes-reduzidas.jpg)): traço mais grosso e aro simplificado em 4 aplicações aprovadas (tinta escura em fundo claro, branco em fundo preto, branco em azul-marinho e creme em verde-esmeralda escuro). Ideal pro favicon, avatar de Instagram, X e Facebook e assinatura compacta do cabeçalho.
-- **Cuidado de produção:** antes de publicar o site e as peças gráficas, vale vetorizar o símbolo em SVG (fundo transparente) mantendo o alinhamento exato do `$` e das pontas da bússola em tamanhos menores (16px a 32px).
+  - **Vetores prontos de produção (independentes de fonte do sistema):**
+    - [simbolo-corredor-fiscal.svg](assets/marca/simbolo-corredor-fiscal.svg) (cabeçalho claro sobre `#FBF7EE`)
+    - [simbolo-corredor-fiscal-escuro.svg](assets/marca/simbolo-corredor-fiscal-escuro.svg) (faixa institucional escura `#141311`, sem halo de compressão JPEG)
+    - [favicon.svg](assets/marca/favicon.svg) (traço simplificado de alta leitura em `16px` a `32px`)
+    - [og-corredor-fiscal.svg](assets/marca/og-corredor-fiscal.svg) (cartão social `1200x630`)
+  - **Matrizes originais de referência:** [logo-principal-bussola-detalhada.jpg](assets/marca/logo-principal-bussola-detalhada.jpg) e [logo-aplicacoes-reduzidas.jpg](assets/marca/logo-aplicacoes-reduzidas.jpg).
 - **Artes sem vídeo:** mesmo fundo `#FBF7EE`, barras em azul névoa `#DCE6EE`, fios de `1px`, títulos em `DM Serif Display`, dados em `IBM Plex Mono` e gráficos em `#1E3A5F` + `#1F1D1A` (com verde-esmeralda pontual só em detalhes de variação positiva ou no ponteiro da marca).
 
 ## 6. Padrão de Artigo e Distribuição

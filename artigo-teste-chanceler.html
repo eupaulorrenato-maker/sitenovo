@@ -10,6 +10,8 @@
   <meta property="og:title" content="Audo Faleiro assume Itamaraty com orçamento em queda" />
   <meta property="og:description" content="Escolha do novo chanceler agrada servidores, mas o nó está no orçamento dolarizado de 2027 e no déficit de pessoal." />
   <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/svg+xml" href="assets/marca/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=swap" rel="stylesheet" />
@@ -507,36 +509,26 @@
     <!-- Top clocks -->
     <div class="clocks">
       <div class="clocks-cities">
-        <span><strong>BSB</strong> 23:30</span>
-        <span><strong>NYC</strong> 21:30</span>
-        <span class="hide-mob"><strong>LON</strong> 02:30</span>
-        <span class="hide-mob"><strong>PEQ</strong> 10:30</span>
+        <span><strong>BSB</strong> <span id="clk-bsb">23h30</span></span>
+        <span><strong>NYC</strong> <span id="clk-nyc">21h30</span></span>
+        <span class="hide-mob"><strong>LON</strong> <span id="clk-lon">02h30</span></span>
+        <span class="hide-mob"><strong>PEQ</strong> <span id="clk-peq">10h30</span></span>
       </div>
-      <span>DOM · 20 DEZ 2026 · ED. 001</span>
+      <span id="clk-date">DOM · 20 DEZ 2026</span>
     </div>
 
     <!-- Masthead -->
     <header class="masthead">
       <div class="mast-left">
         Mercado · Tecnologia<br />
-        Política BR &amp; Mundo
+        Política BR e Mundo
       </div>
-      <a href="preview-site.html" class="mast-brand">
-        <svg width="42" height="42" viewBox="0 0 100 100" aria-label="Símbolo Corredor Fiscal">
-          <circle cx="50" cy="50" r="34" fill="none" stroke="#1F1D1A" stroke-width="3.5" />
-          <circle cx="50" cy="50" r="28" fill="none" stroke="#1F1D1A" stroke-width="1.5" stroke-dasharray="2.5 3.5" />
-          <polygon points="50,4 56,22 44,22" fill="#0E7A53" stroke="#1F1D1A" stroke-width="1.5" />
-          <polygon points="50,96 56,78 44,78" fill="#1F1D1A" />
-          <polygon points="4,50 22,44 22,56" fill="#1F1D1A" />
-          <polygon points="96,50 78,44 78,56" fill="#1F1D1A" />
-          <path d="M19,50 Q50,24 81,50 Q50,76 19,50 Z" fill="#FBF7EE" stroke="#1F1D1A" stroke-width="3" />
-          <circle cx="50" cy="50" r="14" fill="none" stroke="#1F1D1A" stroke-width="2.2" />
-          <text x="50" y="57" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1F1D1A">$</text>
-        </svg>
+      <a href="index.html" class="mast-brand">
+        <img src="assets/marca/simbolo-corredor-fiscal.svg" width="44" height="44" alt="Emblema Corredor Fiscal" />
         <span class="wordmark">Corredor Fiscal</span>
       </a>
       <div class="mast-right">
-        <a href="#">IG</a><span>·</span><a href="#">X</a><span>·</span><a href="#">FB</a>
+        <a href="index.html#canais">Instagram</a><span>·</span><a href="index.html#canais">X</a><span>·</span><a href="index.html#canais">Facebook</a>
       </div>
     </header>
 
@@ -569,8 +561,8 @@
       </p>
 
       <div class="byline-bar">
-        <span>Por <strong>Paulo Renato</strong> · Editor do Corredor Fiscal</span>
-        <span>Publicado 20 dez 2026 · 23:30 · Sem foto (teste editorial)</span>
+        <span>Por <strong><a href="sobre.html" style="color:var(--ink);text-decoration:none;">Paulo Renato</a></strong> · Editor do Corredor Fiscal</span>
+        <span>Publicado 20 dez 2026 às 23h30</span>
       </div>
 
       <!-- SEMAFORM BLOCK 1: O FATO -->
@@ -751,16 +743,17 @@
           </p>
         </div>
         <div style="display:flex; gap:16px; flex-wrap:wrap; text-transform:uppercase; letter-spacing:0.06em;">
-          <span>Sobre</span>
-          <span>Política Editorial</span>
-          <span>Contato</span>
+          <a href="sobre.html" style="color:var(--muted);text-decoration:none;">Sobre</a>
+          <a href="politica-editorial.html" style="color:var(--muted);text-decoration:none;">Política Editorial</a>
+          <a href="sobre.html#contato" style="color:var(--muted);text-decoration:none;">Contato</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Conteúdo informativo e editorial; não constitui recomendação de investimento, jurídica ou tributária (CVM nº 20).</span>
+        <span>Conteúdo informativo e editorial, sem recomendação de investimento, jurídica ou tributária (Resolução CVM nº 20).</span>
         <span>corredorfiscal.com.br</span>
       </div>
     </footer>
   </div>
+  <script src="assets/js/clocks.js" defer></script>
 </body>
 </html>

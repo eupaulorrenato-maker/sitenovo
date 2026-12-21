@@ -9,7 +9,7 @@
   "dateModified": "2027-01-18T14:00:00-03:00",
   "image": {
     "@type": "ImageObject",
-    "url": "https://corredorfiscal.com.br/imagens/SLUG-DO-ARTIGO.webp",
+    "url": "https://corredorfiscal.com.br/assets/marca/og-corredor-fiscal.svg",
     "width": 1200,
     "height": 630
   },
@@ -38,7 +38,7 @@
     "name": "Corredor Fiscal",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://corredorfiscal.com.br/assets/marca/logo-corredor-fiscal.png"
+      "url": "https://corredorfiscal.com.br/assets/marca/simbolo-corredor-fiscal.svg"
     }
   },
   "mainEntityOfPage": {

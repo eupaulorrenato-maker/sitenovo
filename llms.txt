@@ -1,0 +1,22 @@
+# Corredor Fiscal
+
+> Publicação digital brasileira e independente dedicada à análise de mercado financeiro, tecnologia, política brasileira e geopolítica econômica com base em fontes públicas verificáveis.
+
+## Escopo editorial
+
+- Mercado (juros, inflação, câmbio, crédito, Tesouro e balanços corporativos)
+- Política Brasileira (decisões de Brasília com impacto fiscal, tributário, orçamentário ou regulatório)
+- Política Internacional (geopolítica do capital, bancos centrais, cadeias industriais, energia e tarifas)
+- Tecnologia (economia da inteligência artificial, infraestrutura de nuvem, fintechs, Pix e regulação digital)
+- Formatos regulares (notas curtas No Radar, Análises em blocos O fato / Nossa leitura / Espaço pro contraponto e Guias de referência)
+
+## Autoria e conformidade
+
+- Editor e fundador Paulo Renato (Comunicação Social, Universidade Federal de Sergipe)
+- Conteúdo aberto em português brasileiro (pt-BR), sem recomendação de investimento, jurídica ou tributária (Resolução CVM nº 20)
+
+## Páginas principais
+
+- [Capa](https://corredorfiscal.com.br/)
+- [Sobre o projeto](https://corredorfiscal.com.br/sobre)
+- [Política editorial](https://corredorfiscal.com.br/politica-editorial)

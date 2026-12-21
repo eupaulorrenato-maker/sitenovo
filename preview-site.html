@@ -3,1185 +3,484 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Corredor Fiscal · Preview Editorial (Nova Arquitetura)</title>
+  <title>Corredor Fiscal | Mercado, tecnologia e decisões econômicas</title>
+  <meta name="description" content="Análises, notas de Radar e gráficos com dados públicos sobre mercado financeiro, tecnologia, política brasileira e geopolítica econômica." />
+  <link rel="icon" type="image/svg+xml" href="assets/marca/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #FBF7EE;
-      --surface: #F2ECE0;
-      --ink: #1F1D1A;
-      --muted: #524C42;
-      --rule: #1F1D1A;
-      --rule-soft: #D6CEBC;
-      --navy: #1E3A5F;
-      --navy-soft: #DAE2EC;
-      --bar-bg: #DCE6EE;
-      --bar-accent: #1E3A5F;
-      --bar-rule: #9BB1C4;
-      --emerald: #0E7A53;
-      --on-navy: #FFFFFF;
-      --display: "DM Serif Display", Georgia, serif;
-      --body: "Newsreader", Georgia, serif;
-      --mono: "IBM Plex Mono", ui-monospace, monospace;
-      --ui: "Inter", system-ui, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background-color: #F3EDE0;
-      color: var(--ink);
-      font-family: var(--body);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
-
-    /* Top utility preview switcher (not part of the actual site) */
-    .preview-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: #141311;
-      color: #FBF7EE;
-      border-bottom: 2px solid var(--navy);
-      padding: 8px 16px;
-      font-family: var(--mono);
-      font-size: 11px;
-    }
-    .preview-bar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .pb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pb-label { color: #B8B1A3; text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px; }
-    .pb-btn {
-      font-family: var(--mono);
-      font-size: 11px;
-      background: transparent;
-      color: #FBF7EE;
-      border: 1px solid #4A4640;
-      padding: 4px 10px;
-      cursor: pointer;
-    }
-    .pb-btn:hover { border-color: #FBF7EE; }
-    .pb-btn.active { background: var(--navy); border-color: #FFFFFF; color: #FFFFFF; }
-
-    /* Newspaper frame */
-    .page-frame {
-      max-width: 1200px;
-      margin: 0 auto;
-      background-color: var(--bg);
-      background-image: linear-gradient(90deg, rgba(168,148,104,0.08) 0%, rgba(255,255,255,0) 6%, rgba(255,255,255,0) 94%, rgba(168,148,104,0.08) 100%);
-      border-left: 1px solid var(--rule-soft);
-      border-right: 1px solid var(--rule-soft);
-      min-height: 100vh;
-    }
-    .page-frame.mobile {
-      max-width: 390px;
-      margin: 24px auto;
-      border: 1px solid var(--rule);
-      box-shadow: 0 0 0 10px #1F1D1A, 0 0 0 12px #544F47;
-    }
-
-    /* Semafor clocks strip */
-    .clocks {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 28px;
-      background-color: var(--bar-bg);
-      border-bottom: 1px solid var(--bar-rule);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--ink);
-    }
-    .clocks-cities { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-    .clocks-cities::-webkit-scrollbar { display: none; }
-    .clocks strong { color: var(--ink); font-weight: 600; margin-right: 3px; }
-    .page-frame.mobile .clocks { padding: 7px 14px; }
-    .page-frame.mobile .hide-mob { display: none; }
-
-    /* Masthead */
-    .masthead {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      padding: 22px 28px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .page-frame.mobile .masthead {
-      grid-template-columns: 1fr;
-      text-align: center;
-      justify-items: center;
-      padding: 16px 14px;
-      gap: 8px;
-    }
-    .mast-left {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .mast-brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-    }
-    .wordmark {
-      font-family: var(--display);
-      font-size: 44px;
-      line-height: 1;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      margin: 0;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .page-frame.mobile .wordmark { font-size: 26px; letter-spacing: 0.06em; }
-    .page-frame.mobile .mast-left,
-    .page-frame.mobile .mast-right { display: none; }
-    .mast-right { display: flex; justify-content: flex-end; gap: 14px; align-items: center; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .mast-right a:hover { color: var(--navy); }
-
-    .btn-navy {
-      background: var(--navy);
-      color: var(--on-navy);
-      border: 1px solid var(--navy);
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-    .btn-navy:hover { background: #162C49; }
-
-    /* Hairline 7-item nav bar (clicking Masthead returns to Capa) */
-    .nav {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      padding: 10px 28px;
-      background-color: var(--bar-bg);
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
-    }
-    .nav::-webkit-scrollbar { display: none; }
-    .page-frame.mobile .nav { justify-content: flex-start; padding: 9px 14px; gap: 18px; }
-    .nav button {
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .nav button:hover { color: var(--navy); }
-    .nav button.active {
-      color: var(--navy);
-      font-weight: 600;
-      text-decoration: underline;
-      text-underline-offset: 5px;
-    }
-
-    /* Section tags & metadata */
-    .tag-navy {
-      display: inline-block;
-      background: var(--navy);
-      color: #FFFFFF;
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 7px;
-      font-weight: 500;
-    }
-    .tag-soft {
-      display: inline-block;
-      background: var(--navy-soft);
-      color: #142945;
-      border: 1px solid var(--navy);
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 2px 7px;
-      font-weight: 600;
-    }
-    .meta {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
-    .radar-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--navy);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    /* Top broadsheet 3-col grid */
-    .fold-grid {
-      display: grid;
-      grid-template-columns: 3fr 6fr 3fr;
-      border-bottom: 1px solid var(--rule);
-    }
-    .page-frame.mobile .fold-grid { grid-template-columns: 1fr; }
-
-    .col-radar { padding: 22px 20px 24px 28px; border-right: 1px solid var(--rule); }
-    .col-lead { padding: 24px 28px; border-right: 1px solid var(--rule); }
-    .col-side { padding: 22px 28px 24px 20px; }
-
-    .page-frame.mobile .col-lead { order: 1; padding: 18px 14px; border-right: none; }
-    .page-frame.mobile .col-radar { order: 2; padding: 18px 14px; border-right: none; border-top: 1px solid var(--rule); }
-    .page-frame.mobile .col-side { order: 3; padding: 18px 14px; border-top: 1px solid var(--rule); }
-
-    .col-head {
-      background-color: var(--bar-bg);
-      border-top: 2px solid var(--bar-accent);
-      border-bottom: 1px solid var(--bar-rule);
-      padding: 7px 10px 6px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    .col-head-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--bar-accent);
-    }
-
-    .brief {
-      padding-bottom: 15px;
-      margin-bottom: 15px;
-      border-bottom: 1px solid var(--rule-soft);
-    }
-    .brief:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .brief h3 {
-      font-family: var(--display);
-      font-size: 19px;
-      line-height: 1.18;
-      font-weight: 400;
-      margin: 5px 0 6px;
-    }
-    .brief p {
-      font-family: var(--body);
-      font-size: 14px;
-      line-height: 1.46;
-      color: var(--muted);
-      margin: 0;
-    }
-
-    /* Lead story */
-    .lead-title {
-      font-family: var(--display);
-      font-size: 40px;
-      line-height: 1.07;
-      font-weight: 400;
-      margin: 12px 0 12px;
-      letter-spacing: -0.01em;
-    }
-    .page-frame.mobile .lead-title { font-size: 29px; line-height: 1.1; }
-    .lead-dek {
-      font-family: var(--body);
-      font-size: 18px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-    .page-frame.mobile .lead-dek { font-size: 16px; }
-
-    .lead-byline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 0;
-      border-top: 1px solid var(--rule-soft);
-      border-bottom: 1px solid var(--rule-soft);
-      margin-bottom: 16px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .chart-box {
-      background: var(--surface);
-      border: 1px solid var(--rule-soft);
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
-    .chart-box-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .follow-box {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      padding: 16px;
-      margin-top: 18px;
-    }
-    .follow-box h4 {
-      font-family: var(--display);
-      font-size: 20px;
-      font-weight: 400;
-      margin: 6px 0 8px;
-      line-height: 1.15;
-    }
-    .follow-box p {
-      font-family: var(--body);
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-    .follow-list {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--rule);
-    }
-    .follow-list a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--rule-soft);
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-    }
-    .follow-list a:last-child { border-bottom: none; padding-bottom: 0; }
-    .follow-list a:hover { color: var(--navy); }
-    .follow-list a span.arrow { color: var(--navy); font-weight: 600; }
-
-    /* Section Bars (Signature Semafor style) */
-    .section-band {
-      padding: 26px 28px 30px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .page-frame.mobile .section-band { padding: 20px 14px 24px; }
-
-    .section-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      background-color: var(--bar-bg);
-      border-top: 2px solid var(--bar-accent);
-      border-bottom: 1px solid var(--bar-rule);
-      padding: 10px 14px 9px;
-      margin-bottom: 20px;
-    }
-    .section-bar h2 {
-      font-family: var(--display);
-      font-size: 32px;
-      line-height: 1;
-      font-weight: 400;
-      margin: 0;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-    .page-frame.mobile .section-bar h2 { font-size: 26px; }
-    .section-bar .sec-more {
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--navy);
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .page-frame.mobile .grid-3 { grid-template-columns: 1fr; }
-    .grid-3 > article { padding-right: 22px; padding-left: 22px; border-right: 1px solid var(--rule-soft); }
-    .grid-3 > article:first-child { padding-left: 0; }
-    .grid-3 > article:last-child { padding-right: 0; border-right: none; }
-    .page-frame.mobile .grid-3 > article {
-      padding: 0 0 18px;
-      margin-bottom: 18px;
-      border-right: none;
-      border-bottom: 1px solid var(--rule-soft);
-    }
-    .page-frame.mobile .grid-3 > article:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
-
-    .grid-3 h3 {
-      font-family: var(--display);
-      font-size: 23px;
-      line-height: 1.16;
-      font-weight: 400;
-      margin: 8px 0 8px;
-    }
-    .grid-3 p {
-      font-family: var(--body);
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--muted);
-      margin: 0 0 10px;
-    }
-
-    /* Two-column split band (Brasil + Mundo side by side) */
-    .split-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--rule);
-    }
-    .page-frame.mobile .split-2 { grid-template-columns: 1fr; }
-    .split-2 > section { padding: 26px 28px 30px; }
-    .split-2 > section:first-child { border-right: 1px solid var(--rule); }
-    .page-frame.mobile .split-2 > section { padding: 20px 14px 24px; }
-    .page-frame.mobile .split-2 > section:first-child { border-right: none; border-bottom: 1px solid var(--rule); }
-
-    /* Dark Editorial Band using REAL uploaded compass logo */
-    .dark-band {
-      background: #141311;
-      color: #FBF7EE;
-      padding: 32px 28px;
-      border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: 108px 1fr 240px;
-      align-items: center;
-      gap: 28px;
-    }
-    .page-frame.mobile .dark-band {
-      grid-template-columns: 1fr;
-      padding: 24px 14px;
-      gap: 16px;
-    }
-    .dark-band img {
-      width: 104px;
-      height: 104px;
-      object-fit: contain;
-      display: block;
-      mix-blend-mode: lighten;
-    }
-    .page-frame.mobile .dark-band img { width: 72px; height: 72px; }
-    .dark-band h2 {
-      font-family: var(--display);
-      font-size: 30px;
-      font-weight: 400;
-      line-height: 1.1;
-      margin: 8px 0 8px;
-    }
-    .page-frame.mobile .dark-band h2 { font-size: 25px; }
-    .dark-band p {
-      font-family: var(--body);
-      font-size: 15px;
-      line-height: 1.5;
-      color: #C9C2B5;
-      margin: 0;
-    }
-    .dark-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .btn-paper {
-      width: 100%;
-      display: block;
-      text-align: center;
-      background: #FBF7EE;
-      color: #141311;
-      border: 1px solid #FBF7EE;
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 10px 16px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .btn-paper-outline {
-      width: 100%;
-      display: block;
-      text-align: center;
-      background: transparent;
-      color: #FBF7EE;
-      border: 1px solid #6E675C;
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 9px 16px;
-      cursor: pointer;
-      font-weight: 500;
-    }
-    .btn-paper-outline:hover { border-color: #FBF7EE; }
-
-    /* Hub / Editoria Page View */
-    .hub-wrap { padding: 30px 28px 40px; }
-    .page-frame.mobile .hub-wrap { padding: 20px 14px 28px; }
-    .hub-head {
-      background-color: var(--bar-bg);
-      border-top: 2px solid var(--bar-accent);
-      border-bottom: 1px solid var(--bar-rule);
-      padding: 18px 20px 20px;
-      margin-bottom: 24px;
-    }
-    .hub-head h1 {
-      font-family: var(--display);
-      font-size: 46px;
-      font-weight: 400;
-      line-height: 1.05;
-      margin: 8px 0 10px;
-    }
-    .page-frame.mobile .hub-head h1 { font-size: 32px; }
-    .selos-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .selo-chip {
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 4px 8px;
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    /* Article (Semaform) View */
-    .article-wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 36px 24px 48px;
-    }
-    .page-frame.mobile .article-wrap { padding: 22px 14px 32px; }
-    .article-h1 {
-      font-family: var(--display);
-      font-size: 44px;
-      line-height: 1.06;
-      font-weight: 400;
-      margin: 14px 0 14px;
-    }
-    .page-frame.mobile .article-h1 { font-size: 30px; }
-    .article-dek {
-      font-family: var(--body);
-      font-size: 20px;
-      line-height: 1.48;
-      color: var(--muted);
-      margin: 0 0 18px;
-    }
-    .sema-block { margin: 28px 0; }
-    .sema-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .sema-label span.line { flex: 1; height: 1px; background: var(--rule); }
-    .article-wrap p.prose {
-      font-family: var(--body);
-      font-size: 18px;
-      line-height: 1.7;
-      margin: 0 0 16px;
-      color: var(--ink);
-    }
-    .counter-box {
-      background: var(--bar-bg);
-      border: 1px solid var(--bar-rule);
-      border-left: 4px solid var(--bar-accent);
-      padding: 20px 22px;
-      margin: 26px 0;
-    }
-
-    /* Footer */
-    .footer {
-      padding: 26px 28px;
-      background: var(--bg);
-      border-top: 2px solid var(--rule);
-    }
-    .page-frame.mobile .footer { padding: 20px 14px; }
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--rule-soft);
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-family: var(--mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-    .footer-bottom {
-      padding-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .hidden { display: none !important; }
-  </style>
+  <link rel="stylesheet" href="assets/css/editorial.css" />
 </head>
 <body>
+  <a class="skip-link" href="#conteudo-principal">Pular pro conteúdo principal</a>
 
-  <!-- Preview Switcher -->
-  <div class="preview-bar">
-    <div class="preview-bar-inner">
-      <div class="pb-group">
-        <span class="pb-label">Preview ·</span>
-        <button class="pb-btn active" data-tab="home">Capa</button>
-        <button class="pb-btn" data-tab="brasil">Editoria: Brasil</button>
-        <button class="pb-btn" data-tab="article">Artigo (Semaform)</button>
-      </div>
-      <div class="pb-group">
-        <span class="pb-label">Barras:</span>
-        <button class="pb-btn" data-bar="none">Sem azul</button>
-        <button class="pb-btn active" data-bar="mist">Azul névoa</button>
-        <button class="pb-btn" data-bar="sky">Azul céu</button>
-        <button class="pb-btn" data-bar="slate">Azul ardósia</button>
-      </div>
-      <div class="pb-group">
-        <span class="pb-label">Papel:</span>
-        <button class="pb-btn active" data-paper="light">#FBF7EE</button>
-        <button class="pb-btn" data-paper="semafor">#F8F1DA</button>
-        <button class="pb-btn" data-paper="warm">#F2E7C4</button>
-      </div>
-      <div class="pb-group">
-        <span class="pb-label">Tela:</span>
-        <button class="pb-btn active" data-vp="desktop">Desktop</button>
-        <button class="pb-btn" data-vp="mobile">Mobile 390px</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Actual Site Frame -->
   <div class="page-frame" id="frame">
-
-    <!-- 1. Semafor Global Clocks -->
-    <div class="clocks">
+    <!-- 1. Barra de horarios globais -->
+    <div class="clocks" aria-label="Horários de referência">
       <div class="clocks-cities">
-        <span><strong>BSB</strong> 22:27</span>
-        <span><strong>NYC</strong> 20:27</span>
-        <span class="hide-mob"><strong>LON</strong> 01:27</span>
-        <span class="hide-mob"><strong>PEQ</strong> 09:27</span>
+        <span><strong>BSB</strong> <span id="clk-bsb">10h08</span></span>
+        <span><strong>NYC</strong> <span id="clk-nyc">08h08</span></span>
+        <span class="hide-mob"><strong>LON</strong> <span id="clk-lon">13h08</span></span>
+        <span class="hide-mob"><strong>PEQ</strong> <span id="clk-peq">21h08</span></span>
       </div>
-      <span>DOM · 20 DEZ 2026 · ED. 001</span>
+      <span class="clocks-date" id="clk-date">SEG · 21 DEZ 2026</span>
     </div>
 
     <!-- 2. Masthead -->
     <header class="masthead">
       <div class="mast-left">
         Mercado · Tecnologia<br />
-        Política BR &amp; Mundo
+        Política BR e Mundo
       </div>
 
-      <div class="mast-brand" onclick="switchTab('home')" title="Voltar à capa">
-        <svg width="46" height="46" viewBox="0 0 100 100" aria-label="Símbolo Corredor Fiscal">
-          <circle cx="50" cy="50" r="34" fill="none" stroke="#1F1D1A" stroke-width="3.5" />
-          <circle cx="50" cy="50" r="28" fill="none" stroke="#1F1D1A" stroke-width="1.5" stroke-dasharray="2.5 3.5" />
-          <polygon points="50,4 56,22 44,22" fill="#0E7A53" stroke="#1F1D1A" stroke-width="1.5" />
-          <polygon points="50,96 56,78 44,78" fill="#1F1D1A" />
-          <polygon points="4,50 22,44 22,56" fill="#1F1D1A" />
-          <polygon points="96,50 78,44 78,56" fill="#1F1D1A" />
-          <path d="M19,50 Q50,24 81,50 Q50,76 19,50 Z" fill="var(--bg)" stroke="#1F1D1A" stroke-width="3" />
-          <circle cx="50" cy="50" r="14" fill="none" stroke="#1F1D1A" stroke-width="2.2" />
-          <text x="50" y="57" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#1F1D1A">$</text>
-        </svg>
+      <a href="#capa" class="mast-brand" onclick="event.preventDefault();switchTab('home')" aria-label="Corredor Fiscal, voltar à capa">
+        <img class="mast-logo" src="assets/marca/simbolo-corredor-fiscal.svg" width="46" height="46" alt="Emblema Corredor Fiscal" />
         <h1 class="wordmark">Corredor Fiscal</h1>
-      </div>
+      </a>
 
-      <div class="mast-right">
-        <a href="javascript:void(0)">Instagram</a>
-        <span>·</span>
-        <a href="javascript:void(0)">X</a>
-        <span>·</span>
-        <a href="javascript:void(0)">Facebook</a>
+      <div class="mast-right" aria-label="Canais sociais">
+        <a href="#canais">Instagram</a>
+        <span class="mast-sep">·</span>
+        <a href="#canais">X</a>
+        <span class="mast-sep">·</span>
+        <a href="#canais">Facebook</a>
       </div>
     </header>
 
-    <!-- 3. Official 7-Item Navigation (clean 1 line, zero Ferramentas for now) -->
+    <!-- 3. Menu principal de 7 itens -->
     <nav class="nav" aria-label="Navegação principal">
-      <button data-nav="radar" onclick="switchTab('home')">Radar</button>
-      <button data-nav="mercado" onclick="switchTab('home')">Mercado</button>
-      <button data-nav="brasil" onclick="switchTab('brasil')">Brasil</button>
-      <button data-nav="mundo" onclick="switchTab('home')">Mundo</button>
-      <button data-nav="tech" onclick="switchTab('home')">Tecnologia</button>
-      <button data-nav="article" onclick="switchTab('article')">Análises</button>
-      <button data-nav="guias" onclick="switchTab('home')">Guias</button>
+      <button type="button" data-nav="home" onclick="switchTab('home')">Radar</button>
+      <button type="button" data-nav="mercado" onclick="switchTab('home')">Mercado</button>
+      <button type="button" data-nav="brasil" onclick="switchTab('brasil')">Brasil</button>
+      <button type="button" data-nav="mundo" onclick="switchTab('home')">Mundo</button>
+      <button type="button" data-nav="tech" onclick="switchTab('home')">Tecnologia</button>
+      <button type="button" data-nav="article" onclick="switchTab('article')">Análises</button>
+      <button type="button" data-nav="guias" onclick="switchTab('home')">Guias</button>
     </nav>
 
-    <!-- =================== VIEW: HOME (CAPA) =================== -->
+    <!-- =================== VIEW 1: CAPA =================== -->
     <div id="view-home">
-
-      <!-- First Fold: 3-column Semafor Broadsheet -->
-      <section class="fold-grid">
-
-        <!-- Left Column: No Radar (25%) -->
-        <aside class="col-radar">
+      <section class="fold-grid" id="conteudo-principal">
+        <!-- Coluna esquerda: No Radar -->
+        <aside class="col-radar" aria-labelledby="titulo-radar">
           <div class="col-head">
-            <span class="col-head-title">No Radar</span>
+            <h2 class="col-head-title" id="titulo-radar">No Radar</h2>
             <span class="meta">Hoje</span>
           </div>
 
           <article class="brief">
-            <div class="radar-label">Radar · Brasil</div>
-            <span class="meta">14:20 · Fiscal &amp; Orçamento</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Relator altera trecho da regulamentação tributária no Senado e muda prazo de crédito</a></h3>
-            <p>A nova redação empurra custo de caixa pro segundo semestre em serviços.</p>
+            <div class="brief-head">
+              <span class="kicker">Radar · Brasil</span>
+              <span class="meta">10h05</span>
+            </div>
+            <h3><a href="artigo-teste-chanceler-v2.html">Audo Faleiro assume o Itamaraty com orçamento menor e déficit acima de 70% na base</a></h3>
+            <p>Verba aprovada recua a R$ 5,35 bilhões em 2027 com cerca de 60% das despesas presas ao dólar.</p>
           </article>
 
           <article class="brief">
-            <div class="radar-label">Radar · Mundo</div>
-            <span class="meta">12:08 · Comércio &amp; Tarifas</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">União Europeia adia votação sobre tarifas a baterias e equipamentos de rede</a></h3>
-            <p>Indústria alemã pressiona contra retaliação imediata de exportadores asiáticos.</p>
+            <div class="brief-head">
+              <span class="kicker">Radar · Brasil</span>
+              <span class="meta">09h18</span>
+            </div>
+            <h3><a href="#brasil" onclick="event.preventDefault();switchTab('brasil')">Relator muda regra tributária no Senado e altera prazo de crédito em serviços</a></h3>
+            <p>Nova redação desloca custo de caixa pro segundo semestre na prestação de serviços corporativos.</p>
           </article>
 
           <article class="brief">
-            <div class="radar-label">Radar · Mercado</div>
-            <span class="meta">10:35 · Crédito</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Nova regra do Pix automático mexe no capital de giro de PMEs e desloca risco</a></h3>
+            <div class="brief-head">
+              <span class="kicker">Radar · Mundo</span>
+              <span class="meta">08h42</span>
+            </div>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">União Europeia adia votação sobre tarifas a baterias e equipamentos de rede</a></h3>
+            <p>Indústria alemã trava medida contra retaliação imediata de fornecedores asiáticos.</p>
           </article>
 
           <article class="brief">
-            <div class="radar-label">Radar · Tec</div>
-            <span class="meta">09:12 · IA &amp; Infra</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Data centers no Nordeste travam em fila de energia e prazo de transmissão</a></h3>
+            <div class="brief-head">
+              <span class="kicker">Radar · Tec</span>
+              <span class="meta">07h55</span>
+            </div>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Data centers no Nordeste esbarram em fila de conexão e prazo de transmissão</a></h3>
           </article>
         </aside>
 
-        <!-- Center Column: Lead Story (50%) -->
+        <!-- Coluna central: Manchete de Capa -->
         <main class="col-lead">
-          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div class="lead-kicker-row">
             <span class="tag-navy">Análise · Geopolítica Tech</span>
-            <span class="meta">POLÍTICA INTERNACIONAL · 8 MIN</span>
+            <span class="meta">Política Internacional · 8 min de leitura</span>
           </div>
 
           <h2 class="lead-title">
-            <a href="javascript:void(0)" onclick="switchTab('article')">Como a disputa por chips EUA e China encarece a inteligência artificial</a>
+            <a href="#artigo" onclick="event.preventDefault();switchTab('article')">Como a disputa por chips nos EUA e na China encarece a inteligência artificial</a>
           </h2>
 
           <p class="lead-dek">
-            Restrições de exportação pressionam contratos de data centers, elevam a conta de nuvem e já chegam às assinaturas de software pagas por empresas brasileiras.
+            Restrições comerciais apertam contratos de data centers, puxam a fatura de nuvem e chegam às assinaturas de software pagas em dólar por empresas brasileiras.
           </p>
 
           <div class="lead-byline">
-            <span>Por Redação Corredor Fiscal</span>
-            <span>URL: /analises/disputa-chips-eua-china-custo-ia</span>
+            <span>Por <a href="sobre.html"><strong>Paulo Renato</strong></a></span>
+            <span>21 dez 2026</span>
           </div>
 
-          <!-- Editorial SVG Chart -->
-          <div class="chart-box">
+          <figure class="chart-box" style="margin-left:0; margin-right:0;">
             <div class="chart-box-head">
-              <strong style="color:var(--ink);">Custo médio de infraestrutura de IA (índice base 100)</strong>
-              <span style="color:var(--muted);">Ilustrativo</span>
+              <strong>CapEx somado de Amazon, Alphabet, Microsoft e Meta (US$ bi)</strong>
+              <span class="meta">2022 a 2026</span>
             </div>
-            <svg viewBox="0 0 600 185" style="width:100%; height:auto; display:block;" role="img" aria-label="Gráfico de custo de infraestrutura de IA">
-              <line x1="0" y1="152" x2="600" y2="152" stroke="#1F1D1A" stroke-width="1.2" />
-              <line x1="0" y1="100" x2="600" y2="100" stroke="#D6CEBC" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="0" y1="48" x2="600" y2="48" stroke="#D6CEBC" stroke-width="1" stroke-dasharray="3 3" />
+            <div class="chart-box-body">
+              <svg viewBox="0 0 600 186" role="img" aria-label="Gráfico de barras com o investimento anual em infraestrutura das quatro maiores empresas de nuvem subindo de 146 bilhões de dólares em 2022 até 735 bilhões projetados em 2026">
+                <line x1="0" y1="154" x2="600" y2="154" stroke="#1F1D1A" stroke-width="1.2" />
+                <line x1="0" y1="104" x2="600" y2="104" stroke="#D6CEBC" stroke-width="1" stroke-dasharray="3 3" />
+                <line x1="0" y1="54" x2="600" y2="54" stroke="#D6CEBC" stroke-width="1" stroke-dasharray="3 3" />
 
-              <rect x="34" y="106" width="60" height="46" fill="#1F1D1A" />
-              <text x="64" y="98" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1F1D1A">100</text>
-              <text x="64" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#524C42">2022</text>
+                <rect x="36" y="128" width="60" height="26" fill="#1F1D1A" />
+                <text x="66" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1F1D1A">146</text>
+                <text x="66" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#524C42">2022</text>
 
-              <rect x="144" y="88" width="60" height="64" fill="#5B7BA3" />
-              <text x="174" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1F1D1A">124</text>
-              <text x="174" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#524C42">2023</text>
+                <rect x="148" y="130" width="60" height="24" fill="#5B7BA3" />
+                <text x="178" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1F1D1A">137</text>
+                <text x="178" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#524C42">2023</text>
 
-              <rect x="254" y="68" width="60" height="84" fill="#1E3A5F" />
-              <text x="284" y="60" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A5F">152</text>
-              <text x="284" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#524C42">2024</text>
+                <rect x="260" y="115" width="60" height="39" fill="#1E3A5F" />
+                <text x="290" y="107" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A5F">220</text>
+                <text x="290" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#524C42">2024</text>
 
-              <rect x="364" y="46" width="60" height="106" fill="#1E3A5F" />
-              <text x="394" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#1E3A5F">186</text>
-              <text x="394" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#524C42">2025</text>
+                <rect x="372" y="86" width="60" height="68" fill="#1E3A5F" />
+                <text x="402" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#1E3A5F">380</text>
+                <text x="402" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#524C42">2025</text>
 
-              <rect x="474" y="26" width="60" height="126" fill="#0E7A53" />
-              <text x="504" y="18" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#0E7A53">219</text>
-              <text x="504" y="172" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#524C42">2026*</text>
-            </svg>
-          </div>
+                <rect x="484" y="24" width="60" height="130" fill="#0E7A53" />
+                <text x="514" y="16" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#0E7A53">735*</text>
+                <text x="514" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#524C42">2026*</text>
+              </svg>
+              <figcaption class="chart-source">
+                <strong>O gasto anual das quatro gigantes de nuvem quintuplicou desde 2022.</strong> A soma passou de US$ 146 bilhões em 2022 até cerca de US$ 380 bilhões em 2025 e mira o ponto médio projetado de US$ 735 bilhões em 2026 (*guidance anualizado até o 3º tri). Fontes SEC 10-K e balanços trimestrais das companhias.
+              </figcaption>
+            </div>
+          </figure>
 
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-            <button class="btn-navy" onclick="switchTab('article')">Ler análise completa →</button>
+          <div class="lead-footer">
+            <button type="button" class="btn-navy" onclick="switchTab('article')">Ler análise</button>
             <span class="meta">O fato · Nossa leitura · Contraponto</span>
           </div>
         </main>
 
-        <!-- Right Column: Bastidores & Economia (25%) -->
-        <aside class="col-side">
+        <!-- Coluna direita: Bastidores e economia -->
+        <aside class="col-side" aria-labelledby="titulo-bastidores">
           <div class="col-head">
-            <span class="col-head-title" style="color:var(--ink);">Bastidores &amp; Economia</span>
+            <h2 class="col-head-title" id="titulo-bastidores">Bastidores e economia</h2>
           </div>
 
           <article class="brief">
-            <span class="radar-label">Mercado · Juros &amp; Câmbio</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Como a curva longa derruba o valor de startups sem lucro</a></h3>
-            <p>Matemática de fluxo descontado explica boa parte dos cortes no setor.</p>
+            <span class="kicker">Mercado · Juros e câmbio</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Como a curva longa de juros derruba o valor de startups sem geração de caixa</a></h3>
+            <p>Matemática de fluxo descontado explica os cortes recentes de avaliação no setor.</p>
           </article>
 
           <article class="brief">
-            <span class="radar-label">Brasil · Judiciário &amp; Regulação</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">O peso silencioso das liminares fiscais na receita projetada pro ano</a></h3>
+            <span class="kicker">Brasil · Judiciário e regulação</span>
+            <h3><a href="#brasil" onclick="event.preventDefault();switchTab('brasil')">Liminares fiscais comprimem a receita projetada pela Fazenda antes do corte anual</a></h3>
           </article>
 
-          <div class="follow-box">
-            <span class="tag-soft">Acompanhe</span>
-            <h4>Análises e notas diretas nas redes</h4>
-            <p>Acompanhe as publicações novas do Corredor Fiscal em texto e gráficos estáticos.</p>
+          <div class="follow-box" id="canais">
+            <span class="kicker">Canais oficiais</span>
+            <h4>Edições nas redes</h4>
+            <p>Novas análises, notas de Radar e gráficos estáticos publicados nos perfis do projeto.</p>
             <div class="follow-list">
-              <a href="javascript:void(0)"><span>Instagram</span><span class="arrow">→</span></a>
-              <a href="javascript:void(0)"><span>X</span><span class="arrow">→</span></a>
-              <a href="javascript:void(0)"><span>Facebook</span><span class="arrow">→</span></a>
+              <a href="#canais"><span>Instagram</span><span class="handle">@corredorfiscal</span></a>
+              <a href="#canais"><span>X</span><span class="handle">@corredorfiscal</span></a>
+              <a href="#canais"><span>Facebook</span><span class="handle">/corredorfiscal</span></a>
             </div>
           </div>
         </aside>
       </section>
 
-      <!-- Dual Broadsheet Band: Política Brasileira | Política Internacional -->
+      <!-- Faixa dupla Brasil | Mundo -->
       <div class="split-2">
         <section>
-          <div class="section-bar" style="margin-bottom:16px;">
+          <div class="section-bar">
             <h2>Política Brasileira</h2>
-            <span class="sec-more" onclick="switchTab('brasil')">Ver Brasil →</span>
+            <a class="sec-more" href="#brasil" onclick="event.preventDefault();switchTab('brasil')">Ver editoria</a>
           </div>
 
           <article class="brief">
-            <span class="radar-label">Fiscal &amp; Orçamento</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Onde o corte de despesas empaca antes mesmo de chegar ao plenário</a></h3>
-            <p>Renúncias e pisos obrigatórios reduzem o espaço real de ajuste no próximo ciclo.</p>
+            <span class="kicker">Fiscal e orçamento</span>
+            <h3><a href="artigo-teste-chanceler-v2.html">Audo Faleiro assume o Itamaraty com orçamento menor e déficit acima de 70% na base</a></h3>
+            <p>Sindicatos elogiam escolha do novo chanceler e cobram recomposição dos R$ 5,35 bilhões previstos em 2027.</p>
           </article>
 
           <article class="brief">
-            <span class="radar-label">Congresso</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">A disputa silenciosa pela regulação de meios de pagamento e bancos digitais</a></h3>
-            <p>Lobby bancário e fintechs travam em torno de regras de risco e capital mínimo.</p>
+            <span class="kicker">Congresso</span>
+            <h3><a href="#brasil" onclick="event.preventDefault();switchTab('brasil')">Bancos tradicionais e fintechs travam disputa sobre capital mínimo e risco no Pix</a></h3>
+            <p>Discussão regulatória em Brasília mexe no custo operacional das instituições menores.</p>
           </article>
         </section>
 
         <section>
-          <div class="section-bar" style="margin-bottom:16px;">
+          <div class="section-bar">
             <h2>Política Internacional</h2>
-            <span class="sec-more" onclick="switchTab('article')">Ver Mundo →</span>
+            <a class="sec-more" href="#artigo" onclick="event.preventDefault();switchTab('article')">Ver editoria</a>
           </div>
 
           <article class="brief">
-            <span class="radar-label">EUA &amp; Fed</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Por que o juro americano alto puxa dólar e aperta crédito em países emergentes</a></h3>
-            <p>Decisões em Washington redefinem custo de dívida de empresas brasileiras em semanas.</p>
+            <span class="kicker">EUA e Fed</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Juro americano alto puxa o dólar e encarece dívida corporativa em mercados emergentes</a></h3>
+            <p>Decisões em Washington redefinem o custo de captação de companhias brasileiras em semanas.</p>
           </article>
 
           <article class="brief">
-            <span class="radar-label">China &amp; Ásia</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Excesso de capacidade industrial chinesa pressiona preços globais de energia solar</a></h3>
-            <p>Efeito duplo: equipamento mais barato na ponta e aperto na margem dos fabricantes.</p>
+            <span class="kicker">China e Ásia</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Excesso de capacidade industrial chinesa derruba preços globais de painéis solares</a></h3>
+            <p>Equipamento chega mais barato na ponta e espreme a margem operacional dos fabricantes.</p>
           </article>
         </section>
       </div>
 
-      <!-- Tecnologia Band (3 columns) -->
+      <!-- Faixa Tecnologia -->
       <section class="section-band">
         <div class="section-bar">
           <h2>Tecnologia</h2>
-          <span class="sec-more">Ver editoria →</span>
+          <a class="sec-more" href="#artigo" onclick="event.preventDefault();switchTab('article')">Ver editoria</a>
         </div>
 
         <div class="grid-3">
           <article>
-            <span class="radar-label">IA &amp; Infra</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">O fim do preço por assento em softwares de produtividade corporativa</a></h3>
-            <p>Modelos cobrados por consumo mudam o orçamento digital de médias empresas.</p>
+            <span class="kicker">IA e infra</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Cobrança por consumo ganha espaço sobre o preço fixo por usuário em software corporativo</a></h3>
+            <p>Mudança nos contratos altera a previsibilidade do orçamento digital em médias empresas.</p>
             <span class="meta">8 min · Análise</span>
           </article>
 
           <article>
-            <span class="radar-label">Fintechs</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Como o Pix mexeu na receita mais rentável dos grandes bancos</a></h3>
-            <p>Transferências instantâneas corroeram tarifas clássicas e forçaram foco em crédito.</p>
+            <span class="kicker">Fintechs</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Como o Pix comprimiu a receita de tarifas dos grandes bancos de varejo</a></h3>
+            <p>Transferências gratuitas secaram linhas antigas de serviço e deslocaram a disputa pro crédito.</p>
             <span class="meta">9 min · Análise</span>
           </article>
 
           <article>
-            <span class="radar-label">Regulação</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Regras de uso de dados no treino de IA abrem nova disputa jurídica</a></h3>
-            <p>Plataformas, editoras e empresas de software medem custo de licenciamento.</p>
-            <span class="meta">7 min · Radar</span>
+            <span class="kicker">Regulação</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Uso de acervos no treino de modelos de IA abre disputa bilionária por licenciamento</a></h3>
+            <p>Editoras, plataformas e desenvolvedores negociam contratos de acesso a bases históricas.</p>
+            <span class="meta">5 min · Radar</span>
           </article>
         </div>
       </section>
 
-      <!-- Dark Editorial Band featuring REAL uploaded detailed emblem -->
-      <section class="dark-band" id="acompanhe-dark">
-        <img src="assets/marca/logo-principal-bussola-detalhada.jpg" alt="Emblema oficial Corredor Fiscal" />
+      <!-- Faixa institucional escura -->
+      <section class="dark-band" aria-label="Sobre o Corredor Fiscal">
+        <img class="dark-band-logo" src="assets/marca/simbolo-corredor-fiscal-escuro.svg" width="84" height="84" alt="Emblema Corredor Fiscal" />
         <div>
           <span class="tag-navy">Corredor Fiscal · Publicação independente</span>
-          <h2>Mercado, tecnologia e Brasília com contexto e fonte pública</h2>
-          <p>Análises, notas de Radar e gráficos estáticos sem manchete apressada nem papo de guru. Acesso aberto e gratuito direto no site.</p>
+          <h2>Mercado, tecnologia e Brasília com contexto e fonte primária</h2>
+          <p>Análises estruturadas em blocos objetivos, notas de Radar e gráficos estáticos baseados em documentos públicos. Leitura aberta e sem recomendação de ativos.</p>
         </div>
         <div class="dark-actions">
-          <button class="btn-paper" onclick="switchTab('article')">Ler exemplo de análise →</button>
-          <button class="btn-paper-outline" onclick="switchTab('brasil')">Explorar editoria Brasil →</button>
+          <a class="btn-paper" href="sobre.html">Conhecer o projeto</a>
+          <a class="btn-paper-outline" href="politica-editorial.html">Política editorial</a>
         </div>
       </section>
 
-      <!-- Guias Band (3 columns) -->
-      <section class="section-band" style="border-bottom:none;">
+      <!-- Faixa Guias -->
+      <section class="section-band">
         <div class="section-bar">
-          <h2>Guias &amp; Leitura de Referência</h2>
-          <span class="sec-more">Ver todos os guias →</span>
+          <h2>Guias e leitura de referência</h2>
+          <a class="sec-more" href="politica-editorial.html">Metodologia</a>
         </div>
 
         <div class="grid-3">
           <article>
-            <span class="radar-label">Finanças Práticas</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Como ler um demonstrativo de resultados sem ser contador</a></h3>
-            <p>Receita bruta, margem operacional e geração de caixa em português direto.</p>
+            <span class="kicker">Finanças práticas</span>
+            <h3><a href="artigo-teste-chanceler-v2.html">Como ler um demonstrativo de resultados sem formação contábil</a></h3>
+            <p>Receita bruta, margem operacional e geração de caixa explicadas direto no balanço.</p>
           </article>
 
           <article>
-            <span class="radar-label">Contabilidade &amp; PJ</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">CLT vs. PJ: a conta real fora do salário nominal</a></h3>
-            <p>Impostos, férias, custos fixos e risco contratual colocados lado a lado.</p>
+            <span class="kicker">Contabilidade e PJ</span>
+            <h3><a href="artigo-teste-chanceler-v2.html">CLT ou PJ na ponta do lápis fora do salário nominal</a></h3>
+            <p>Impostos, férias, custos fixos e risco contratual comparados na mesma base.</p>
           </article>
 
           <article>
-            <span class="radar-label">Macro Básico</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Como a Selic chega ao boleto da pequena empresa</a></h3>
-            <p>A engrenagem do juro básico até o capital de giro e a precificação anual.</p>
+            <span class="kicker">Macro básico</span>
+            <h3><a href="artigo-teste-chanceler-v2.html">Como a taxa Selic chega ao capital de giro da pequena empresa</a></h3>
+            <p>O caminho da decisão do Copom até o desconto de recebíveis e o preço no balcão.</p>
           </article>
         </div>
       </section>
-
     </div>
 
-    <!-- =================== VIEW: HUB EDITORIA (POLÍTICA BRASILEIRA) =================== -->
+    <!-- =================== VIEW 2: EDITORIA BRASIL =================== -->
     <div id="view-brasil" class="hidden">
       <div class="hub-wrap">
         <div class="hub-head">
-          <span class="tag-navy">Editoria · /politica-brasileira</span>
+          <span class="tag-navy">Editoria</span>
           <h1>Política Brasileira</h1>
           <p class="lead-dek" style="margin:0; max-width:680px;">
-            Decisões de Brasília com impacto econômico, fiscal ou regulatório: Fazenda, Congresso, STF, Banco Central, Orçamento e disputas de lobby. Declaração vazia ou polêmica partidária sem efeito econômico fica fora.
+            Decisões de Brasília com impacto econômico, fiscal ou regulatório em Fazenda, Congresso, STF, Banco Central, Orçamento e disputas setoriais. Declaração vazia ou polêmica partidária sem efeito econômico fica fora.
           </p>
           <div class="selos-strip">
-            <span class="selo-chip">Fiscal &amp; Orçamento</span>
+            <span class="selo-chip">Fiscal e orçamento</span>
             <span class="selo-chip">Congresso</span>
-            <span class="selo-chip">Judiciário &amp; Regulação</span>
+            <span class="selo-chip">Judiciário e regulação</span>
             <span class="selo-chip">Bastidores</span>
           </div>
         </div>
 
         <div class="grid-3">
           <article>
-            <span class="radar-label">Radar · Fiscal &amp; Orçamento</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">Relator altera trecho da regulamentação tributária no Senado</a></h3>
-            <p>Nova redação mexe em prazos de crédito e fluxo de caixa no setor de serviços.</p>
-            <span class="meta">14:20 · URL: /radar/relator-altera-regulamentacao-tributaria</span>
+            <span class="kicker">Análise · Fiscal e orçamento</span>
+            <h3><a href="artigo-teste-chanceler-v2.html">Audo Faleiro assume o Itamaraty com orçamento menor e déficit acima de 70% na base</a></h3>
+            <p>Sindicatos elogiam escolha do novo chanceler e cobram recomposição dos R$ 5,35 bilhões aprovados em 2027.</p>
+            <span class="meta">20 dez 2026 · 4 min de leitura</span>
           </article>
 
           <article>
-            <span class="radar-label">Análise · Congresso</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">A disputa silenciosa pela regulação de fintechs e bancos digitais</a></h3>
-            <p>Entenda quem defende regras de capital mais rígidas e quem paga a conta no crédito.</p>
-            <span class="meta">9 min · URL: /analises/disputa-regulacao-fintechs</span>
+            <span class="kicker">Radar · Fiscal e orçamento</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Relator muda regra tributária no Senado e altera prazo de crédito em serviços</a></h3>
+            <p>Nova redação mexe em prazos de aproveitamento tributário e fluxo de caixa no setor de serviços.</p>
+            <span class="meta">Hoje · 09h18</span>
           </article>
 
           <article>
-            <span class="radar-label">Radar · Judiciário &amp; Regulação</span>
-            <h3><a href="javascript:void(0)" onclick="switchTab('article')">O peso silencioso das liminares fiscais na receita do ano</a></h3>
-            <p>Decisões judiciais alteram projeções da Fazenda antes mesmo do fechamento trimestral.</p>
-            <span class="meta">Ontem · URL: /radar/liminares-fiscais-receita</span>
+            <span class="kicker">Análise · Congresso</span>
+            <h3><a href="#artigo" onclick="event.preventDefault();switchTab('article')">Bancos tradicionais e fintechs travam disputa sobre capital mínimo e risco no Pix</a></h3>
+            <p>Quem defende exigências prudenciais mais duras e quem paga a conta na oferta de crédito.</p>
+            <span class="meta">9 min de leitura</span>
           </article>
         </div>
       </div>
     </div>
 
-    <!-- =================== VIEW: ARTICLE (SEMAFORM) =================== -->
+    <!-- =================== VIEW 3: MODELO ARTIGO (SEMAFORM) =================== -->
     <div id="view-article" class="hidden">
-      <article class="article-wrap">
-        <div style="border-bottom:2px solid var(--rule); padding-bottom:18px;">
-          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span class="tag-navy">Análise · Geopolítica Tech</span>
-            <span class="meta">POLÍTICA INTERNACIONAL · 8 MIN DE LEITURA</span>
-          </div>
-          <h1 class="article-h1">Como a disputa por chips EUA e China encarece a inteligência artificial</h1>
-          <p class="article-dek">Restrições de exportação pressionam contratos de data centers, elevam o custo de computação e já chegam às assinaturas de software pagas por empresas brasileiras.</p>
-          <div class="meta" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-top:12px; border-top:1px solid var(--rule-soft);">
-            <span>Por Redação Corredor Fiscal</span>
-            <span>Publicado 18 jan 2027 · Atualizado 16:30</span>
-          </div>
+      <article class="article-shell">
+        <div class="breadcrumb">
+          <a href="#capa" onclick="event.preventDefault();switchTab('home')">Capa</a> / <a href="#capa" onclick="event.preventDefault();switchTab('home')">Análises</a> / <span>Política Internacional</span>
         </div>
 
-        <div class="sema-block">
-          <div class="sema-label">
-            <span class="tag-soft">O fato</span>
+        <div class="lead-kicker-row">
+          <span class="tag-navy">Análise · Geopolítica Tech</span>
+          <span class="meta">Política Internacional · 8 min de leitura</span>
+        </div>
+
+        <h1 class="article-h1">Como a disputa por chips nos EUA e na China encarece a inteligência artificial</h1>
+
+        <p class="article-dek">
+          Restrições comerciais apertam contratos de data centers, puxam o custo de computação e já chegam às assinaturas de software pagas em dólar por empresas brasileiras.
+        </p>
+
+        <div class="byline-bar">
+          <span>Por <a class="author-link" href="sobre.html">Paulo Renato</a> · Editor do Corredor Fiscal</span>
+          <span>Publicado 21 dez 2026 às 09h30</span>
+        </div>
+
+        <section class="sema-section">
+          <div class="sema-header">
+            <h2 class="tag-outline">O fato</h2>
             <span class="line"></span>
           </div>
-          <p class="prose">Novas barreiras comerciais limitam a venda de chips avançados e de equipamentos de fabricação a companhias chinesas. A reação imediata levou grandes compradores de tecnologia a antecipar estoques e ampliar pedidos em poucos fornecedores.</p>
-        </div>
+          <p class="prose">Barreiras comerciais impostas por Washington restringem a exportação de aceleradores avançados e máquinas de litografia a empresas chinesas. Na corrida por capacidade física, Amazon, Alphabet, Microsoft e Meta ampliaram o investimento anual combinado de US$ 146 bilhões em 2022 até a faixa projetada de US$ 735 bilhões em 2026, segundo relatórios anuais SEC 10-K e projeções trimestrais das quatro companhias.</p>
+        </section>
 
-        <div class="sema-block">
-          <div class="sema-label">
-            <span class="tag-navy">Nossa leitura</span>
+        <section class="sema-section">
+          <div class="sema-header">
+            <h2 class="tag-navy">Nossa leitura</h2>
             <span class="line"></span>
           </div>
-          <p class="prose">Quando a cadeia física de semicondutores aperta, o custo sobe primeiro nos data centers americanos e europeus e desce na fatura de nuvem em meses. Empresas brasileiras que contratam APIs e software em dólar sentem esse repasse direto na margem.</p>
-          <p class="prose">O debate deixa de ser só geopolítica distante e vira linha de orçamento de PMEs, agências e bancos digitais no Brasil.</p>
-        </div>
+          <p class="prose">Quando a oferta física de semicondutores e energia elétrica trava, a conta sobe primeiro nos data centers do hemisfério norte e desce na fatura de nuvem nos trimestres seguintes. Empresas brasileiras que contratam APIs, bancos de dados e softwares corporativos indexados ao dólar absorvem esse repasse direto na margem operacional.</p>
+          <p class="prose">O tema sai do noticiário diplomático distante e entra na planilha financeira de médias empresas, agências e fintechs no Brasil, movimento semelhante à pressão cambial analisada na <a href="artigo-teste-chanceler-v2.html">troca de comando do Itamaraty</a>.</p>
+        </section>
 
-        <div class="counter-box">
-          <div class="meta" style="color:var(--navy); font-weight:600; text-transform:uppercase; margin-bottom:8px;">Espaço pro contraponto</div>
-          <p class="prose" style="font-size:16px; margin:0;">Quem vê alívio no médio prazo aposta em chips próprios de grandes nuvens e modelos menores que entregam desempenho parecido com bem menos processamento, derrubando a dependência dos poucos fornecedores atuais.</p>
-        </div>
+        <section class="counter-box">
+          <h2>Espaço pro contraponto</h2>
+          <p class="prose" style="font-size:16.5px; margin:0;">Quem projeta alívio no médio prazo aposta nos chips proprietários desenhados pelas próprias gigantes de nuvem (TPUs, Trainium e Maia) e em modelos menores que entregam resultado próximo exigindo fração do processamento atual, reduzindo a dependência de poucos fabricantes.</p>
+        </section>
 
-        <div style="border-top:1px solid var(--rule); padding-top:16px; font-family:var(--mono); font-size:11px; color:var(--muted);">
-          <strong style="color:var(--ink); display:block; margin-bottom:6px; text-transform:uppercase;">Tópicos desta peça</strong>
-          <div class="selos-strip" style="margin-top:0;">
+        <section class="sources-box">
+          <h2>Tópicos desta peça</h2>
+          <div class="selos-strip" style="margin-top:0; margin-bottom:20px;">
             <span class="selo-chip">IA</span>
-            <span class="selo-chip">Energia &amp; Infra</span>
-            <span class="selo-chip">EUA &amp; Global</span>
+            <span class="selo-chip">Energia e infra</span>
+            <span class="selo-chip">Comércio exterior</span>
           </div>
-        </div>
+          <p class="meta">Quer ver um artigo completo com tabela, gráfico e fontes clicáveis? Abra a <a href="artigo-teste-chanceler-v2.html" style="color:var(--cf-navy); text-decoration:underline;">análise sobre o orçamento do Itamaraty em 2027</a>.</p>
+        </section>
       </article>
     </div>
 
-    <!-- Footer (institutional links only here, zero cluttered nav) -->
+    <!-- Rodape -->
     <footer class="footer">
       <div class="footer-top">
         <div>
-          <div style="font-family:var(--display); font-size:22px; letter-spacing:0.06em; text-transform:uppercase;">Corredor Fiscal</div>
-          <p style="font-family:var(--body); font-size:13px; color:var(--muted); margin:4px 0 0; max-width:440px;">
+          <div class="footer-brand">Corredor Fiscal</div>
+          <p class="footer-desc">
             Publicação independente sobre mercado financeiro, tecnologia e decisões econômicas no Brasil e no mundo.
           </p>
         </div>
         <div class="footer-links">
-          <span>Sobre</span>
-          <span>Política Editorial</span>
-          <span>Contato</span>
-          <span>Instagram</span>
-          <span>X</span>
-          <span>Facebook</span>
+          <a href="sobre.html">Sobre</a>
+          <a href="politica-editorial.html">Política editorial</a>
+          <a href="sobre.html#contato">Contato</a>
+          <a href="#canais">Instagram</a>
+          <a href="#canais">X</a>
+          <a href="#canais">Facebook</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Conteúdo informativo e editorial; não constitui recomendação de investimento, jurídica ou tributária (CVM nº 20).</span>
+        <span>Conteúdo informativo e editorial, sem recomendação de investimento, jurídica ou tributária (Resolução CVM nº 20).</span>
         <span>corredorfiscal.com.br</span>
       </div>
     </footer>
-
   </div>
 
+  <!-- Inspetor flutuante discreto (exclusivo do arquivo de preview) -->
+  <div class="preview-dock" id="preview-dock" aria-label="Controles de visualização">
+    <span class="preview-dock-label">Tela</span>
+    <button type="button" class="pd-btn active" data-tab="home">Capa</button>
+    <button type="button" class="pd-btn" data-tab="brasil">Brasil</button>
+    <button type="button" class="pd-btn" data-tab="article">Artigo</button>
+    <span class="mast-sep">|</span>
+    <button type="button" class="pd-btn active" data-vp="desktop">Desktop</button>
+    <button type="button" class="pd-btn" data-vp="mobile">390px</button>
+    <button type="button" class="pd-btn" onclick="document.getElementById('preview-dock').classList.add('hidden')" title="Ocultar controles">×</button>
+  </div>
+
+  <script src="assets/js/clocks.js" defer></script>
   <script>
     function switchTab(tab) {
-      document.getElementById('view-home').classList.toggle('hidden', tab !== 'home');
-      document.getElementById('view-brasil').classList.toggle('hidden', tab !== 'brasil');
-      document.getElementById('view-article').classList.toggle('hidden', tab !== 'article');
+      document.getElementById("view-home").classList.toggle("hidden", tab !== "home");
+      document.getElementById("view-brasil").classList.toggle("hidden", tab !== "brasil");
+      document.getElementById("view-article").classList.toggle("hidden", tab !== "article");
 
-      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === tab));
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelectorAll("[data-tab]").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.querySelectorAll("[data-nav]").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.nav === tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll('[data-tab]').forEach(b => {
-      b.onclick = () => switchTab(b.dataset.tab);
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.onclick = function () { switchTab(b.dataset.tab); };
     });
 
-    const BARS = {
-      none:  { bg: 'transparent', accent: '#1F1D1A', rule: '#1F1D1A' },
-      mist:  { bg: '#DCE6EE',     accent: '#1E3A5F', rule: '#9BB1C4' },
-      sky:   { bg: '#CFE2F0',     accent: '#225378', rule: '#85A9C4' },
-      slate: { bg: '#D5DEE5',     accent: '#2C4A5E', rule: '#96AAB8' }
-    };
-
-    document.querySelectorAll('[data-bar]').forEach(b => {
-      b.onclick = () => {
-        const bar = BARS[b.dataset.bar];
-        document.documentElement.style.setProperty('--bar-bg', bar.bg);
-        document.documentElement.style.setProperty('--bar-accent', bar.accent);
-        document.documentElement.style.setProperty('--bar-rule', bar.rule);
-        document.querySelectorAll('[data-bar]').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll("[data-vp]").forEach(function (b) {
+      b.onclick = function () {
+        var isMob = b.dataset.vp === "mobile";
+        document.getElementById("frame").classList.toggle("mobile", isMob);
+        document.querySelectorAll("[data-vp]").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
       };
     });
 
-    const PAPERS = {
-      light:   { bg: '#FBF7EE', surface: '#F2ECE0', soft: '#D6CEBC', outer: '#F3EDE0' },
-      semafor: { bg: '#F8F1DA', surface: '#ECE3C6', soft: '#CFC4A4', outer: '#EFE6C8' },
-      warm:    { bg: '#F2E7C4', surface: '#E4D6AC', soft: '#C2B286', outer: '#E8DAB2' }
-    };
-
-    document.querySelectorAll('[data-paper]').forEach(b => {
-      b.onclick = () => {
-        const p = PAPERS[b.dataset.paper];
-        document.documentElement.style.setProperty('--bg', p.bg);
-        document.documentElement.style.setProperty('--surface', p.surface);
-        document.documentElement.style.setProperty('--rule-soft', p.soft);
-        document.body.style.backgroundColor = p.outer;
-        document.querySelectorAll('[data-paper]').forEach(x => x.classList.toggle('active', x === b));
-      };
-    });
-
-    document.querySelectorAll('[data-vp]').forEach(b => {
-      b.onclick = () => {
-        const isMob = b.dataset.vp === 'mobile';
-        document.getElementById('frame').classList.toggle('mobile', isMob);
-        document.querySelectorAll('[data-vp]').forEach(x => x.classList.toggle('active', x === b));
-      };
-    });
+    if (window.location.hash === "#brasil") switchTab("brasil");
+    if (window.location.hash === "#artigo") switchTab("article");
   </script>
 </body>
 </html>
